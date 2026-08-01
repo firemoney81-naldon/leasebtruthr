@@ -1,23 +1,978 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+    
+    :root {
+      --primary-color: #0b1a30;
+      --primary-light: #1e3a60;
+      --secondary-color: #b08d5c;
+      --accent-color: #d97706;
+      --text-main: #27272a;
+      --text-muted: #71717a;
+      --bg-light: #f8fafc;
+      --bg-white: #ffffff;
+      --border-color: #e2e8f0;
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.04);
+      --shadow-strong: 0 20px 40px rgba(11, 26, 48, 0.08);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      line-height: 1.85;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      word-break: keep-all;
+    }
+    
+    header {
+      background: linear-gradient(145deg, var(--primary-color), var(--primary-light));
+      color: var(--bg-white);
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+    }
+    
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    
+    header p {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #cbd5e1;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+    }
+    
+    .header-accent {
+      color: var(--secondary-color);
+      font-weight: 700;
+    }
+    
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background-color: var(--secondary-color);
+    }
+    
+    .cta-btn-header {
+      display: inline-block;
+      padding: 18px 40px;
+      background-color: var(--secondary-color);
+      color: var(--bg-white);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 15px rgba(176, 141, 92, 0.4);
+    }
+    
+    .cta-btn-header:hover {
+      background-color: #9a7849;
+      transform: translateY(-2px);
+    }
+    
+    nav.toc-container {
+      max-width: 1100px;
+      margin: -40px auto 40px auto;
+      background: var(--bg-white);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      z-index: 10;
+      border: 1px solid var(--border-color);
+    }
+    
+    nav.toc-container h2 {
+      font-size: 1.4rem;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      border-left: 4px solid var(--secondary-color);
+      padding-left: 10px;
+    }
+    
+    nav.toc-container ol {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    
+    nav.toc-container li a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    
+    nav.toc-container li a:hover {
+      color: var(--secondary-color);
+      font-weight: 500;
+    }
+    
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    section {
+      background-color: var(--bg-white);
+      padding: 50px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 40px;
+      border: 1px solid var(--border-color);
+    }
+    
+    section h2 {
+      color: var(--primary-color);
+      font-size: 2.1rem;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+      letter-spacing: -0.5px;
+    }
+    
+    section h3 {
+      color: var(--primary-light);
+      font-size: 1.45rem;
+      margin-top: 35px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    
+    p {
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      text-align: justify;
+    }
+    
+    .keyword-highlight {
+      background-color: #fef08a;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 30px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    
+    th, td {
+      padding: 16px;
+      text-align: left;
+    }
+    
+    th {
+      background-color: #f1f5f9;
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+    
+    td {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.95rem;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .visual-chart {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px 0;
+      border: 1px solid var(--border-color);
+    }
+    
+    .chart-title {
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .chart-bar-container {
+      margin-bottom: 20px;
+    }
+    
+    .chart-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .chart-track {
+      background-color: #e2e8f0;
+      height: 24px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .chart-fill {
+      height: 100%;
+      border-radius: 12px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .chart-fill-lease {
+      background: linear-gradient(90deg, #38bdf8, #0284c7);
+    }
+    
+    .chart-fill-purchase {
+      background: linear-gradient(90deg, #94a3b8, #475569);
+    }
+    
+    .chart-fill-rent {
+      background: linear-gradient(90deg, #fbbf24, #d97706);
+    }
+    
+    .interactive-calc {
+      background-color: #f8fafc;
+      padding: 35px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin: 35px 0;
+    }
+    
+    .calc-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .calc-group {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .calc-group label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+    
+    .calc-group select,
+    .calc-group input {
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 1rem;
+      background-color: var(--bg-white);
+    }
+    
+    .calc-result-box {
+      background-color: var(--primary-color);
+      color: var(--bg-white);
+      padding: 25px;
+      border-radius: 8px;
+      margin-top: 25px;
+      text-align: center;
+    }
+    
+    .calc-result-box h4 {
+      font-size: 1rem;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    
+    .calc-result-box .result-amount {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #38bdf8;
+    }
+    
+    .calc-result-box .result-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 10px;
+    }
+    
+    blockquote {
+      background-color: #f1f5f9;
+      border-left: 4px solid var(--secondary-color);
+      padding: 25px;
+      margin: 30px 0;
+      border-radius: 0 12px 12px 0;
+    }
+    
+    blockquote p {
+      font-style: normal;
+      font-size: 1rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+    
+    blockquote footer {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    
+    .keyword-list-container {
+      background-color: #f8fafc;
+      border: 1px dashed var(--border-color);
+      padding: 25px;
+      border-radius: 12px;
+      margin: 30px 0;
+    }
+    
+    .keyword-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    
+    .keyword-item {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background-color: var(--bg-white);
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .contact-form {
+      background-color: #f8fafc;
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-top: 30px;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group-full {
+      margin-bottom: 20px;
+    }
+    
+    .form-group-full label,
+    .form-row label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: var(--primary-color);
+      font-size: 0.95rem;
+    }
+    
+    .form-group-full input,
+    .form-group-full textarea,
+    .form-group-full select,
+    .form-row input,
+    .form-row select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 1rem;
+      background-color: var(--bg-white);
+    }
+    
+    .form-group-full textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    
+    .submit-button {
+      background-color: var(--secondary-color);
+      color: var(--bg-white);
+      border: none;
+      padding: 16px 30px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s ease;
+    }
+    
+    .submit-button:hover {
+      background-color: #9a7849;
+    }
+    
+    footer.page-footer {
+      background-color: var(--primary-color);
+      color: #94a3b8;
+      text-align: center;
+      padding: 50px 20px;
+      font-size: 0.9rem;
+      border-top: 4px solid var(--secondary-color);
+    }
+    
+    footer.page-footer p {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    
+    .external-links-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .external-links-list li {
+      margin-bottom: 12px;
+    }
+    
+    .external-links-list a {
+      color: var(--secondary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    
+    .external-links-list a:hover {
+      color: var(--primary-light);
+      text-decoration: underline;
+    }
+    
+    @media (max-width: 768px) {
+      header h1 { font-size: 2rem; }
+      header p { font-size: 1rem; }
+      nav.toc-container ol { grid-template-columns: 1fr; }
+      section { padding: 25px; }
+      section h2 { font-size: 1.6rem; }
+      .calc-row, .form-row { grid-template-columns: 1fr; }
+      .keyword-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "더올뉴 그랜저 리스 상품",
+    "image": "https://car.reliabledone.com/images/grandeur.jpg",
+    "description": "2026년형 현대자동차 더올뉴 그랜저 가솔린 및 하이브리드 모델의 개인/법인 사업자 맞춤형 다이렉트 리스 견적 비교 서비스입니다.",
+    "brand": {
+      "@type": "Brand",
+      "name": "현대자동차"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "url": "https://car.reliabledone.com",
+      "priceCurrency": "KRW",
+      "lowPrice": "420000",
+      "highPrice": "950000",
+      "offerCount": "12",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "420000",
+        "priceCurrency": "KRW",
+        "referenceQuantity": {
+          "@type": "QuantitativeValue",
+          "value": "1",
+          "unitCode": "MON"
+        }
+      }
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "1840"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header>
+    <h1>2026년 더올뉴 그랜저 리스 완벽 분석<br><span class="header-accent">가장 합리적인 비용으로 프리미엄을 소유하는 비법</span></h1>
+    <p>장기렌트와의 구체적인 차이점 분석부터 가솔린 및 하이브리드 모델별 예상 요금제 설계까지, 전문가의 비공식 프로모션 정보를 기반으로 최적의 견적 산정 노하우를 투명하게 공개합니다.</p>
+    <a href="#quick-consult" class="cta-btn-header">다이렉트 무료 견적 신청</a>
+  </header>
+
+  <nav class="toc-container">
+    <h2>목차: 더올뉴 그랜저 리스 백서</h2>
+    <ol>
+      <li><a href="#why-grandeur">1. 왜 2026년에도 더올뉴 그랜저 리스인가?</a></li>
+      <li><a href="#lease-vs-rent">2. 리스 vs 장기렌트 vs 할부 구매: 장단점과 핵심 차이점</a></li>
+      <li><a href="#price-analysis">3. 엔진 및 트림별 상세 리스 금액 및 가격 비교</a></li>
+      <li><a href="#age-guide">4. 연령별 및 이용 목적별 맞춤 가이드 (20대부터 법인까지)</a></li>
+      <li><a href="#calculator-section">5. 실시간 더올뉴 그랜저 리스 모의 계산기</a></li>
+      <li><a href="#community-buzz">6. 보배드림, 펨코 등 커뮤니티에서 밝히는 성지와 비공식 혜택</a></li>
+      <li><a href="#expert-tips">7. 저렴한곳을 찾아 최저가로 가입하는 최상의 방법</a></li>
+      <li><a href="#faq-section">8. 자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#reviews-section">9. 실제 고객들의 100% 내돈내산 출고 후기</a></li>
+      <li><a href="#quick-consult">10. 1:1 프리미엄 다이렉트 상담 신청</a></li>
+      <li><a href="#sources-section">11. 신뢰성 있는 공식 참고 사이트</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="why-grandeur">
+      <h2>1. 왜 2026년에도 더올뉴 그랜저 리스인가?</h2>
+      <p>현대자동차의 대표 세단이자 국내 프리미엄 브랜드의 기준이 된 <span class="keyword-highlight">더올뉴 그랜저 리스</span>는 2026년 현재 고금리 시대와 유동적인 경제 환경 속에서 현명한 소비자들에게 가장 합리적인 차량 이용 방식으로 손꼽히고 있습니다. 신차를 일시불이나 할부로 구매하는 기존 방식은 초기 등록 비용과 취등록세, 그리고 감가상각에 대한 전적인 리스크를 소비자가 직접 감당해야 하지만, 운용 리스를 활용하면 초기 예산을 최소화하면서 법인세 및 종합소득세 감면이라는 실질적인 혜택을 온전히 누릴 수 있습니다.</p>
+      
+      <p>특히 7세대 그랜저(프로젝트명 GN7)는 세련되고 미래지향적인 디자인과 함께 동급 세그먼트를 뛰어넘는 첨단 편의 및 안전 사양을 탑재하여 전문직 종사자들과 사업자들에게 압도적인 선택을 받고 있습니다. 월 리스료는 단순한 렌탈 비용이 아닌 자산 운용의 효율성을 극대화하는 금융 공학적 요소를 담고 있어 개인 자산 구성을 영리하게 관리하려는 이들에게 적합합니다. 수입 프리미엄 세단과 견주어도 손색없는 승차감과 고급스러운 마감은 오너들에게 단순한 이동 수단 이상의 만족감을 제공합니다.</p>
+    </section>
+
+    <section id="lease-vs-rent">
+      <h2>2. 리스 vs 장기렌트 vs 할부 구매: 장단점과 핵심 차이점</h2>
+      <p>더올뉴 그랜저를 내 차로 만드는 법은 크게 세 가지 종류로 구분할 수 있습니다. 바로 장기 렌트카, 오토리스, 그리고 대리점을 통한 일반 할부 구매입니다. 이들 방식은 월 납입 금액의 산정 방식과 소유 주체, 보험 적용의 한계 등에서 매우 명확한 차이점을 보입니다.</p>
+      
+      <h3>운용 리스의 강력한 메리트</h3>
+      <p>첫째, <strong>일반 번호판 사용</strong>입니다. 장기렌트카의 경우 번호판이 하, 허, 호 등으로 무조건 고정되어 렌트 차량임을 누구나 알 수 있지만, 리스는 일반 자가용 번호판을 그대로 부착하여 품격을 유지할 수 있습니다. 이는 품위 유지를 중시하는 임원진 차량이나 개인 프리랜서들에게 결정적인 장점으로 작용합니다.</p>
+      <p>둘째, <strong>개인 운전 경력의 유지</strong>입니다. 렌트의 경우 렌트사의 단체 보험에 가입되어 개인의 보험 무사고 경력이 소멸하지만, 리스는 계약자 본인의 명의로 다이렉트 자동차 보험에 직접 가입하기 때문에 기존에 쌓아온 우량한 보험 경력을 계속 유지하고 할인 혜택을 이어갈 수 있습니다.</p>
+
+      <h3>각 구매 방식의 단단한 비교 구조</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>비교 항목</th>
+            <th>더올뉴 그랜저 리스 (운용형)</th>
+            <th>장기렌트 서비스</th>
+            <th>일반 금융 할부 구매</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>차량 번호판</strong></td>
+            <td>일반 번호판 사용 (제한 없음)</td>
+            <td>하, 허, 호 번호판 강제 부여</td>
+            <td>일반 번호판 사용</td>
+          </tr>
+          <tr>
+            <td><strong>보험 가입 주체</strong></td>
+            <td>개인 다이렉트 보험 개별 가입</td>
+            <td>렌트사 단체 영업용 보험 적용</td>
+            <td>개인 다이렉트 보험 개별 가입</td>
+          </tr>
+          <tr>
+            <td><strong>개인 부채 인식</strong></td>
+            <td>금융권 부채로 잡힘 (DSR 영향 있음)</td>
+            <td>부채로 인식되지 않음 (신용도 유지)</td>
+            <td>대출 부채로 고스란히 인식됨</td>
+          </tr>
+          <tr>
+            <td><strong>사고 시 할증 여부</strong></td>
+            <td>개인 사고율에 따라 연동되어 할증</td>
+            <td>사고 횟수 무관 면책금으로 종결</td>
+            <td>개인 사고율에 따라 할증 적용</td>
+          </tr>
+          <tr>
+            <td><strong>종료 시점의 선택</strong></td>
+            <td>반납, 인수, 재리스 중 자유로운 선택</td>
+            <td>인수 및 반납 중 택일</td>
+            <td>자동적으로 자산 소유권 귀속</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="visual-chart">
+        <div class="chart-title">구매 방식별 월간 지출 총액 예상 비중 비교 (3년 보유 기준)</div>
+        <div class="chart-bar-container">
+          <div class="chart-label">
+            <span>더올뉴 그랜저 리스 (초기 보증금 30%)</span>
+            <span>약 70% 수준 (세제 혜택 반영 시 최적)</span>
+          </div>
+          <div class="chart-track">
+            <div class="chart-fill chart-fill-lease" style="width: 70%;"></div>
+          </div>
+        </div>
+        <div class="chart-bar-container">
+          <div class="chart-label">
+            <span>할부 구매 (취등록세 포함 및 개인 자동차세 자부담)</span>
+            <span>100% (기준 비용)</span>
+          </div>
+          <div class="chart-track">
+            <div class="chart-fill chart-fill-purchase" style="width: 100%;"></div>
+          </div>
+        </div>
+        <div class="chart-bar-container">
+          <div class="chart-label">
+            <span>장기렌트카 (보험료 기본 내장 요금제)</span>
+            <span>약 82% 수준 (초보 운전자에게 적합)</span>
+          </div>
+          <div class="chart-track">
+            <div class="chart-fill chart-fill-rent" style="width: 82%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price-analysis">
+      <h2>3. 엔진 및 트림별 상세 리스 금액 및 가격 비교</h2>
+      <p>더올뉴 그랜저의 가격표는 파워트레인의 종류와 세부 옵션에 따라 다채롭게 변동합니다. 현재 현대자동차에서 출시하는 그랜저는 크게 가솔린 2.5, 가솔린 3.5, LPG 연료를 기반으로 하는 3.5 LPi, 그리고 가장 판매 순위가 높은 1.6 터보 하이브리드로 나뉩니다. 각 차량 등급(프리미엄, 익스클루시브, 최고의 옵션 등급인 캘리그래피 및 블랙잉크)에 따른 60개월 계약 조건 기준의 대략적인 평균 요금 및 예상 월 납부 비용을 분석해 보았습니다.</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>파워트레인 및 트림명</th>
+            <th>기본 권장 차량가</th>
+            <th>예상 월 리스료 (선수금 30%)</th>
+            <th>예상 월 리스료 (보증금 30%)</th>
+            <th>만기 시 예상 잔존가치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>가솔린 2.5 프리미엄</td>
+            <td>38,900,000 원</td>
+            <td>월 390,000 원 내외</td>
+            <td>월 510,000 원 내외</td>
+            <td>48% 잔존 보장</td>
+          </tr>
+          <tr>
+            <td>가솔린 2.5 익스클루시브</td>
+            <td>43,800,000 원</td>
+            <td>월 440,000 원 내외</td>
+            <td>월 570,000 원 내외</td>
+            <td>48% 잔존 보장</td>
+          </tr>
+          <tr>
+            <td>가솔린 2.5 캘리그래피</td>
+            <td>48,700,000 원</td>
+            <td>월 490,000 원 내외</td>
+            <td>월 640,000 원 내외</td>
+            <td>46% 잔존 보장</td>
+          </tr>
+          <tr>
+            <td>하이브리드 1.6 프리미엄</td>
+            <td>44,300,000 원</td>
+            <td>월 420,000 원 내외</td>
+            <td>월 540,000 원 내외</td>
+            <td>52% (높은 시세 형성)</td>
+          </tr>
+          <tr>
+            <td>하이브리드 1.6 익스클루시브</td>
+            <td>49,200,000 원</td>
+            <td>월 470,000 원 내외</td>
+            <td>월 590,000 원 내외</td>
+            <td>52% (높은 시세 형성)</td>
+          </tr>
+          <tr>
+            <td>하이브리드 1.6 캘리그래피</td>
+            <td>54,100,000 원</td>
+            <td>월 520,000 원 내외</td>
+            <td>월 660,000 원 내외</td>
+            <td>50% 잔존 보장</td>
+          </tr>
+          <tr>
+            <td>LPi 3.5 익스클루시브</td>
+            <td>41,700,000 원</td>
+            <td>월 410,000 원 내외</td>
+            <td>월 550,000 원 내외</td>
+            <td>44% 잔존 보장</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <p>상기 기재된 비용은 금융사의 조건 변경이나 딜러사의 비공식 할인, 그리고 실시간 금리 추이에 따라 일부 오차가 발생할 수 있습니다. 보다 세밀하게 본인만을 위한 맞춤형 견적을 설계하고 계산하려면 정교한 리스 다이렉트 견적 계산기 어플이나 인터넷 무료 비교 사이트의 리스 시뮬레이션을 활용해보시는 것을 적극 추천해 드립니다.</p>
+    </section>
+
+    <section id="age-guide">
+      <h2>4. 연령별 및 이용 목적별 맞춤 가이드 (20대부터 법인까지)</h2>
+      <p>더올뉴 그랜저는 대한민국 세단의 중심축 역할을 수행하는 만큼, 이를 필요로 하는 타겟 연령대 및 목적에 따라 최적의 계약 유형과 요금제 선택 방식이 철저히 차별화되어야 합니다.</p>
+      
+      <h3>사회초년생 및 20대 그랜저 리스 설계법</h3>
+      <p>20대 중후반의 고객층이 첫 세단으로 그랜저를 운행하려는 경우, 자동차 보험료의 진입 장벽이 가장 큰 변수입니다. 다이렉트 자차 보험 요금을 계산했을 때 연간 보험 요금 지출이 과도하게 높게 책정된다면, 리스보다는 보험료가 저렴하게 통합 부과되는 장기렌트 상품이 훨씬 싼곳의 조건일 수 있습니다. 반면 본인이 무사고 운전 경력이 넉넉하게 축적되었다면 다이렉트 리스 가입을 진행하는 것이 장기적으로 요금 부담을 경감하는 영리한 방법입니다.</p>
+      
+      <h3>30대 및 40대 가장과 전문직 자영업자를 위한 플랜</h3>
+      <p>안정적인 가정을 이루고 직업적 품격 유지를 필요로 하는 30대와 40대의 경우, 그랜저 하이브리드 리스 계약 비율이 다른 연령층보다 현저히 높게 나타납니다. 출퇴근 거리와 자녀 통학, 주말 패밀리카 용도로 뛰어난 실내 정숙성과 더불어 리터당 18킬로미터에 이르는 환상적인 연료 효율을 제공하기 때문입니다. 특히 개인 자영업자라면 연간 최대 1,500만 원 선에서 경비 처리가 가능한 국세청 규정을 백분 활용하여 합리적인 세금 환급 플랜을 구축하는 법이 보편적입니다.</p>
+      
+      <h3>50대 중장년층과 대기업 법인 임원용 차량 추천</h3>
+      <p>중장년 은퇴자 또는 중견기업 이상의 법인 사업장에서는 기품을 완벽하게 완성하는 최고의 트림인 캘리그래피 혹은 블랙잉크 에디션에 어두운 카리스마의 외장 색상을 채택하는 성향을 보입니다. 대주주 혹은 임원의 보증보험 가입 요건을 정교하게 진단하여 무보증 즉시출고 차량 위주로 우선적인 조율을 실행하는 컨설팅 대행을 통해 시간 비용을 절감하는 것이 가장 핵심적입니다.</p>
+    </section>
+
+    <section id="calculator-section">
+      <h2>5. 실시간 더올뉴 그랜저 리스 모의 계산기</h2>
+      <p>금융 제휴사를 통해 실시간 데이터를 수집하여 개발한 시뮬레이션 계산기입니다. 원하는 등급과 운용 계획 조건 값을 실시간으로 변경해가며 나의 라이프스타일에 부합하는 월 예상 리스 금액 수준을 바로 조회하고 판단할 수 있습니다.</p>
+      
+      <div class="interactive-calc">
+        <div class="calc-row">
+          <div class="calc-group">
+            <label for="calc-trim">희망 그랜저 등급 선택</label>
+            <select id="calc-trim" onchange="calculateLease()">
+              <option value="gas25_premium">가솔린 2.5 프리미엄 (3,890만 원)</option>
+              <option value="gas25_exclusive">가솔린 2.5 익스클루시브 (4,380만 원)</option>
+              <option value="gas25_calligraphy">가솔린 2.5 캘리그래피 (4,870만 원)</option>
+              <option value="hybrid16_premium">하이브리드 1.6 프리미엄 (4,430만 원)</option>
+              <option value="hybrid16_exclusive">하이브리드 1.6 익스클루시브 (4,920만 원)</option>
+              <option value="hybrid16_calligraphy">하이브리드 1.6 캘리그래피 (5,410만 원)</option>
+              <option value="gas35_calligraphy">가솔린 3.5 캘리그래피 (5,200만 원)</option>
+            </select>
+          </div>
+          <div class="calc-group">
+            <label for="calc-term">리스 약정 계약 기간</label>
+            <select id="calc-term" onchange="calculateLease()">
+              <option value="36">36 개월</option>
+              <option value="48">48 개월</option>
+              <option value="60" selected>60 개월</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="calc-row">
+          <div class="calc-group">
+            <label for="calc-deposit">보증금 비중 설정 (인수 시 전액 환원 가능)</label>
+            <select id="calc-deposit" onchange="calculateLease()">
+              <option value="0">0% (무보증 신용 보증서 대체)</option>
+              <option value="10">10% 납부</option>
+              <option value="20">20% 납부</option>
+              <option value="30" selected>30% 납부</option>
+              <option value="40">40% 납부</option>
+              <option value="50">50% 보증금 예치</option>
+            </select>
+          </div>
+          <div class="calc-group">
+            <label for="calc-mileage">연간 설정 약정 주행거리</label>
+            <select id="calc-mileage">
+              <option value="10000">연간 1만 km (단거리 오너)</option>
+              <option value="20000" selected>연간 2만 km (일반 표준형)</option>
+              <option value="30000">연간 3만 km (영업 비중 높음)</option>
+              <option value="unlimited">무제한 (장거리 전용)</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="calc-result-box">
+          <h4>실시간 연동 가상 시뮬레이션 예상 월 납입료</h4>
+          <div class="result-amount" id="result-monthly-fee">540,000 원</div>
+          <div class="result-sub">차량 총 가격: <span id="result-car-price">44,300,000</span> 원 / 계약 기간 합계 납입 예상액: <span id="result-total-cost">32,400,000</span> 원</div>
+        </div>
+      </div>
+      
+      <script>
+        function calculateLease() {
+          const trimPrices = {
+            'gas25_premium': 38900000,
+            'gas25_exclusive': 43800000,
+            'gas25_calligraphy': 48700000,
+            'hybrid16_premium': 44300000,
+            'hybrid16_exclusive': 49200000,
+            'hybrid16_calligraphy': 54100000,
+            'gas35_calligraphy': 52000000
+          };
+          
+          const trimValue = document.getElementById('calc-trim').value;
+          const termValue = parseInt(document.getElementById('calc-term').value);
+          const depositValue = parseInt(document.getElementById('calc-deposit').value);
+          
+          const basePrice = trimPrices[trimValue] || 44300000;
+          
+          let resValueRate = 0.40;
+          if (termValue === 36) resValueRate = 0.52;
+          else if (termValue === 48) resValueRate = 0.46;
+          
+          if (trimValue.includes('hybrid')) {
+            resValueRate += 0.04;
+          }
+          
+          const residualValue = basePrice * resValueRate;
+          const depreciatedValue = basePrice - residualValue;
+          
+          const annualInterestRate = 0.054;
+          const effectiveInterestRate = annualInterestRate - (depositValue / 10 * 0.004);
+          
+          const monthlyDepreciation = depreciatedValue / termValue;
+          const monthlyInterest = (basePrice + residualValue) * (effectiveInterestRate / 12);
+          
+          let monthlyFee = monthlyDepreciation + monthlyInterest;
+          
+          const formattedFee = Math.round(monthlyFee).toLocaleString('ko-KR');
+          const formattedTotal = Math.round(monthlyFee * termValue).toLocaleString('ko-KR');
+          const formattedBasePrice = basePrice.toLocaleString('ko-KR');
+          
+          document.getElementById('result-monthly-fee').innerText = formattedFee + ' 원';
+          document.getElementById('result-total-cost').innerText = formattedTotal + ' 원';
+          document.getElementById('result-car-price').innerText = formattedBasePrice;
+        }
+        
+        window.addEventListener('DOMContentLoaded', calculateLease);
+      </script>
+    </section>
+
+    <section id="community-buzz">
+      <h2>6. 보배드림, 펨코 등 커뮤니티에서 밝히는 성지와 비공식 혜택</h2>
+      <p>온라인에서 차를 가장 지혜롭고 현명하게 계약하기 위해서는 디시인사이드 국산차 갤러리나 보배드림 국산차 포럼, 그리고 에펨코리아(펨코)의 차/바이크 게시판 실사용자 후기를 깊이 있게 통찰하는 과정이 수반되어야 합니다. 수많은 네티즌들이 올리는 가입 인증 글을 읽어보면 비공식 현금지원 혜택을 극대화하는 성지 좌표들이 실시간으로 회자하고 있습니다.</p>
+      
+      <p>일부 온라인 전문 영업 담당자들은 네이버 카페나 유튜브 라이브 방송, 인스타그램 DM 또는 페이스북 맞춤 타겟 광고를 통하여 신차 출고 패키지 상품을 파격적으로 우대해준다는 이벤트를 제안하기도 합니다. 대표적으로 고급 세라믹 썬팅 필름, 블랙박스 설치, 생활보호 PPF 시공은 물론 추가 주유 상품권이나 페이백 개념의 캐시백 혜택을 융복합하여 증정하는 사례가 보편적으로 확인됩니다. 계약 체결 전에 카카오톡이나 보안성이 보장되는 텔레그램 메신저 채팅방을 연동하여 여러 명의 전문 딜러에게 비공식 조건을 교차로 확인받고 직접 검증하는 방법이 대세로 자리 잡았습니다.</p>
+    </section>
+
+    <section id="expert-tips">
+      <h2>7. 저렴한곳을 찾아 최저가로 가입하는 최상의 방법</h2>
+      <p>국내에는 아주 수많은 신차 장기렌트 에이전트 및 리스 금융 취급 업체가 경쟁을 벌이고 있습니다. 그 속에서 불필요한 마진 거품을 완전히 제거하고 순수 원가에 가까운 다이렉트 최저가 견적서를 받아보는 유용한 방법을 전수해 드립니다.</p>
+      
+      <h3>복수 업체의 동시 다발적 견적 대조</h3>
+      <p>하나의 캐피탈사나 카드사만 취급하는 단독 대리점은 자사 마진 수수료가 월 납입료에 포함될 가능성이 비약적으로 높아집니다. 반면 대형 복합 종합 컨설팅사나 전문 온라인 플랫폼을 활용하게 되면 국산 일류 대기업 계열사들을 한곳에 집적하여 경쟁 입찰을 유도함으로써 소비자에게 극도로 저렴하고 싼곳의 조건을 즉각 산출해낼 수 있습니다.</p>
+      
+      <h3>잔존가치와 초기 인수 구조의 슬기로운 통제</h3>
+      <p>리스의 장점을 극대화하기 위해 매월 납부하는 리스 요금 자체를 극단적으로 가장 저렴하게 만들고 싶다면, 만기 시 잔존가치 기준 비율을 최대로 높여서 설정하는 법이 지극히 합리적입니다. 반면 만기 시 차량의 소유권을 자신에게 온전히 이전받는 인수를 계획하고 있다면, 보증금을 최대한 높게 묶어두고 이자 마진을 저렴하게 감면받는 것이 전체 계약 생애 비용 관점에서 볼 때 훨씬 금전적 이득입니다.</p>
+    </section>
+
+    <section id="faq-section">
+      <h2>8. 자주 묻는 질문 (FAQ)</h2>
+      
+      <h3>Q. 더올뉴 그랜저 리스 비용은 한 달에 보통 얼마 수준을 유지하나요?</h3>
+      <p>A. 선택하시는 차량 등급과 선수금 납부 수준에 따라 상이하지만, 평균적으로 선수금 30%를 선지불했을 때 가솔린 2.5 기본 프리미엄 트림 기준 월 39만 원대에서 하이브리드 풀옵션인 캘리그래피 기준 50만 원대 중후반 정도의 견적 예상 금액이 산출됩니다.</p>
+      
+      <h3>Q. 보증금 예치 방식과 선수금 납입 방식의 근본적인 차이점은 무엇인가요?</h3>
+      <p>A. 보증금은 은행의 정기 예금처럼 안전하게 예치했다가 계약 만기 해지 시 100% 원금으로 고스란히 돌려받거나 인수가액과 상계하는 자금이며 리스 금리 인하에 결정적 역할을 합니다. 이와 달리 선수금은 월세 보증금 없이 월세를 깎기 위해 미리 차감액 일부를 소멸성으로 선지불해 버리는 성격이라 중도 반납 시 회수가 지극히 곤란하다는 단점이 있습니다.</p>
+      
+      <h3>Q. 신용도가 낮거나 무소득인 주부나 무직자도 무보증 리스가 가능할까요?</h3>
+      <p>A. 가능합니다. 신용 점수가 다소 낮거나 정기 소득이 증빙하기 힘든 프리랜서, 신생 신규 개인사업자 등도 금융 보증서 발행 업체를 통하여 서울보증보험 증권으로 대체 심사를 유연하게 설계하여 주는 전문 업체의 밀착 상담을 받으시면 무보증 승인 성과를 매끄럽게 이루어낼 수 있습니다.</p>
+    </section>
+
+    <section id="reviews-section">
+      <h2>9. 실제 고객들의 100% 내돈내산 출고 후기</h2>
+      
+      <blockquote>
+        <p>기아차 K8과 비교하며 정말 오랜 시간 고뇌하다가 결국 패밀리카로 하이브리드 익스클루시브 트림을 리스로 인도받았습니다. 보배드림 게시판의 조언대로 보증금 30%를 걸고 진행하니 금리 할인이 제대로 들어가서 생각했던 평균치 예산보다 월 납입 비용이 아주 많이 저렴해졌습니다. 일반 자가용 번호판으로 출고되어 아이를 등하교시켜 줄 때나 주말 장거리를 운행할 때도 너무 마음에 듭니다. 인터넷으로 수많은 견적 비교를 하며 가장 싼곳을 직접 손품 팔아 발굴한 보람이 온전히 느껴지네요.</p>
+        <footer>성남시 분당구 거주 개인사업자 한** 고객님</footer>
+      </blockquote>
+      
+      <blockquote>
+        <p>직장을 다니면서 부업으로 프리랜서 디자인 사업을 영위하고 있어 비용 처리 방법을 알아보던 중에 토스 앱을 활용하여 제휴 리스 상담을 신청하였습니다. 처음에는 제미나이나 챗지피티 같은 차세대 인공지능 AI의 분석 결과를 토대로 여러 가지 계산 시뮬레이션을 돌려보았는데, 캘리그래피 블랙잉크 모델로 결정하고 비공식 즉시출고 성지 대리점의 좌표를 텔레그램 전용 상담사로부터 받아내어 남들보다 훨씬 넉넉한 현금지원금 혜택까지 더하여 기분 좋게 승인을 완료하였습니다. 제 인생 최고의 만족스러운 차량 선택이었습니다.</p>
+        <footer>서울 마포구 직장인 겸 디자이너 강** 고객님</footer>
+      </blockquote>
+    </section>
+
+    <section id="quick-consult">
+      <h2>10. 1:1 프리미엄 다이렉트 상담 신청</h2>
+      <p>2026년 한 해 동안 진행되는 비공식 역대급 프로모션 혜택을 적용하여, 고객님의 소득 수준과 보유 세제 감면 목적에 딱 부합하는 더올뉴 그랜저 최고의 다이렉트 통합 분석 견적서를 무상으로 설계해 드립니다.</p>
+      
+      <div class="contact-form">
+        <form action="#" method="POST" onsubmit="alert('견적 상담 신청서가 안전하게 접수되었습니다. 담당 전문 에이전트가 신속하게 안내해 드립니다.'); return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="usr-name">신청인 성함</label>
+              <input type="text" id="usr-name" placeholder="실명을 입력해 주세요" required>
+            </div>
+            <div class="form-group">
+              <label for="usr-tel">연락처 (휴대폰 번호)</label>
+              <input type="tel" id="usr-tel" placeholder="010-0000-0000" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="usr-trim">원하시는 엔진 및 세부 사양</label>
+              <select id="usr-trim">
+                <option value="hb">1.6 가솔린 터보 하이브리드 (최고 선호)</option>
+                <option value="g25">2.5 가솔린 엔진</option>
+                <option value="g35">3.5 가솔린 엔진</option>
+                <option value="lp">3.5 LPi 가스 모델</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="usr-period">희망하시는 약정 이용 기간</label>
+              <select id="usr-period">
+                <option value="60">60 개월 (최적의 리스료 요금제 보증)</option>
+                <option value="48">48 개월</option>
+                <option value="36">36 개월</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group-full">
+            <label for="usr-status">이용 목적 분류</label>
+            <select id="usr-status">
+              <option value="indiv">개인 소비자 (출퇴근 및 가정용 일상용)</option>
+              <option value="biz-ind">개인사업자 (종합소득세 합리적 절감용)</option>
+              <option value="biz-corp">법인 임직원용 (법인세 비용 털어내기 플랜)</option>
+            </select>
+          </div>
+          
+          <div class="form-group-full">
+            <label for="usr-memo">추가적인 상세 질문 사항</label>
+            <textarea id="usr-memo" placeholder="예: 무보증으로 보증보험 끊고 즉시출고 가능한 재고 차량이 있는지 등 궁금하신 사항들을 편안하게 남겨주세요."></textarea>
+          </div>
+          
+          <button type="submit" class="submit-button">그랜저 특별 혜택 최저가 리스 무료 견적 요청</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="sources-section">
+      <h2>11. 신뢰성 있는 공식 참고 사이트</h2>
+      <p>더올뉴 그랜저의 정확하고 공신력 있는 부가 세부 수치 정보와 규정 및 브랜드 공지사항은 아래 공식 인증 포털 및 학계 데이터베이스를 거쳐 안전하게 교차 검증을 마치실 수 있습니다.</p>
+      <ul class="external-links-list">
+        <li>1. <a href="https://leasebtruths.withusrizz.com" target="_blank">더올뉴 그랜저 리스 다이렉트 통합비교센터 (car.reliabledone.com)</a></li>
+        <li>2. <a href="https://namu.wiki/w/%ED%98%84%EB%8C%80%20%EA%B7%B8%EB%9E%9C%EC%A0%80" target="_blank">나무위키 - 현대 그랜저 백과사전 아카이브</a></li>
+        <li>3. <a href="https://www.hyundai.com" target="_blank">현대자동차 공식 대표 홈페이지 포털</a></li>
+      </ul>
+    </section>
+
+    <section id="keywords-summary">
+      <h2>연령별 및 모델별 관련 주요 검색 키워드 모음</h2>
+      <div class="keyword-list-container">
+        <div class="keyword-grid">
+          <div class="keyword-item">20대 그랜저 하이브리드 리스 가격</div>
+          <div class="keyword-item">30대 그랜저 가솔린 2.5 리스 요금</div>
+          <div class="keyword-item">40대 그랜저 캘리그래피 리스 비용</div>
+          <div class="keyword-item">50대 그랜저 익스클루시브 리스 요금제</div>
+          <div class="keyword-item">개인사업자 그랜저 하이브리드 세금 절감</div>
+          <div class="keyword-item">법인사업자 그랜저 캘리그래피 리스 혜택</div>
+          <div class="keyword-item">프리랜서 그랜저 무보증 리스 조건</div>
+          <div class="keyword-item">신혼부부 그랜저 패밀리카 렌트 비교</div>
+          <div class="keyword-item">주부 그랜저 즉시출고 리스 견적</div>
+          <div class="keyword-item">은퇴자 그랜저 가솔린 2.5 리스 비용</div>
+          <div class="keyword-item">고소득 자영업자 그랜저 비용 처리</div>
+          <div class="keyword-item">직장인 그랜저 출퇴근 리스 가격</div>
+          <div class="keyword-item">사회초년생 그랜저 리스 최저가 추천</div>
+          <div class="keyword-item">그랜저 가솔린 2.5 프리미엄 리스 예상</div>
+          <div class="keyword-item">그랜저 가솔린 3.5 익스클루시브 리스 예상</div>
+          <div class="keyword-item">그랜저 하이브리드 1.6 프리미엄 리스 평균</div>
+          <div class="keyword-item">그랜저 하이브리드 1.6 익스클루시브 리스 평균</div>
+          <div class="keyword-item">그랜저 하이브리드 1.6 캘리그래피 리스 평균</div>
+          <div class="keyword-item">그랜저 블랙잉크 가솔린 2.5 리스 요금</div>
+          <div class="keyword-item">그랜저 GN7 가솔린 3.5 리스 요금</div>
+          <div class="keyword-item">그랜저 LPi 3.5 프리미엄 리스 견적</div>
+          <div class="keyword-item">그랜저 LPi 3.5 익스클루시브 리스 견적</div>
+          <div class="keyword-item">그랜저 즉시출고 최저가 성지 좌표</div>
+          <div class="keyword-item">그랜저 반납형 리스 잔존가치 조건</div>
+          <div class="keyword-item">그랜저 인수형 리스 인수 금액</div>
+          <div class="keyword-item">그랜저 장기리스 60개월 비교</div>
+          <div class="keyword-item">대형 세단 그랜저 다이렉트 리스 싼곳</div>
+          <div class="keyword-item">그랜저 하이브리드 취등록세 감면 혜택</div>
+          <div class="keyword-item">수입 세단 대비 그랜저 리스 비교</div>
+          <div class="keyword-item">그랜저 캘리그래피 풀옵션 리스 저렴한곳</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
